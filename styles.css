@@ -1,15 +1,85 @@
 body {
   background-color: lightblue;
+  margin: 0;
+}
+
+.rotten-heading {
+  text-align: right;
+  color: red;
+  font-family: Arial, sans-serif;
+}
+.site-header {
+  background-color: lightblue;
+  color: purple;
+  padding: 16px 24px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
 }
 
 .box-container {
+  /* Places the boxes next to each other */
   display: flex;
-  gap: 20px;
+  /* Centers both boxes horizontally */
+  justify-content: center;
+  gap: 210px;
+  /* adds pixels of space above your boxes, pushing the container downward */
+  margin-top: 100px;
 }
 
-.box {
-  width: 200px;
+.box1 {
+  width: 350px;
+  height: 300px;
   padding: 20px;
   border: 2px solid #333;
   text-align: center;
+}
+
+.box1 input {
+  width: 85%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.box2 input {
+  width: 85%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.box2 {
+  width: 350px;
+  height: 300px;
+  padding: 20px;
+  border: 2px solid #333;
+  text-align: center;
+}
+
+.set-name-container {
+  width: 200px;
+  height: 100px;
+  background-color: #176582;
+  border: 2px solid black;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+}
+
+.set-name-container input {
+  width: 85%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
 }
