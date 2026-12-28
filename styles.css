@@ -1,0 +1,15 @@
+body {
+  background-color: lightblue;
+}
+
+.box-container {
+  display: flex;
+  gap: 20px;
+}
+
+.box {
+  width: 200px;
+  padding: 20px;
+  border: 2px solid #333;
+  text-align: center;
+}
