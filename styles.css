@@ -1,3 +1,4 @@
+/* for the background of the webpage */
 body {
   background-color: #dcecf5;
   background-image:
@@ -9,6 +10,8 @@ body {
   background-repeat: no-repeat;
   min-height: 100vh;
   margin: 0;
+
+  /* goes with the background animation & @keyframes */
   animation: backgroundDrift 8s ease-in-out infinite;
 }
 
@@ -31,6 +34,7 @@ body {
   color: red;
   font-family: Arial, sans-serif;
 }
+
 .site-header {
   background-color: lightblue;
   color: purple;
@@ -45,11 +49,35 @@ body {
   /* Blurs whatever is behind the header. */
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+
+  overflow: hidden;
+  border-radius: 25px;
 }
 
 .site-header h1 {
   margin: 0;
   font-size: 1.5rem;
+}
+
+.set-name-container {
+  width: 200px;
+  height: 100px;
+  background-color: #FFA756;
+  border: 2px solid #FDAA48;
+  border-radius: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+}
+
+.set-name-container textarea {
+  width: 85%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
 }
 
 .box-container {
@@ -63,10 +91,15 @@ body {
 }
 
 .box1 {
-  width: 350px;
-  height: 300px;
+  width: 400px;
+  height: 350px;
   padding: 20px;
-  border: 2px solid #333;
+  border: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 350' preserveAspectRatio='none'%3E%3Cpath d='M24 18 C55 10 78 24 106 17 S151 13 180 18 S226 12 255 18 S305 14 333 18 S369 12 377 32 C387 58 376 78 381 103 S374 145 381 171 S374 212 381 238 S373 280 379 304 C385 332 362 337 339 331 S291 339 264 332 S216 339 187 332 S137 340 109 332 S62 337 36 331 C12 326 17 302 20 280 S14 236 20 210 S14 167 20 141 S15 97 20 73 S12 34 24 18 Z' fill='none' stroke='%2300BFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  backdrop-filter: blur(12px);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: rotate(-0.35deg);
   text-align: center;
 }
 
@@ -89,33 +122,17 @@ body {
 }
 
 .box2 {
-  width: 350px;
-  height: 300px;
+  width: 400px;
+  height: 350px;
   padding: 20px;
-  border: 2px solid #333;
-  text-align: center;
-}
-
-.set-name-container {
-  width: 200px;
-  height: 100px;
-  background-color: white;
-  border: 2px solid black;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 30px auto;
-}
-
-.set-name-container textarea {
-  width: 85%;
-  text-align: center;
-  background: transparent;
   border: none;
-  outline: none;
-  font-size: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 350' preserveAspectRatio='none'%3E%3Cpath d='M24 18 C55 10 78 24 106 17 S151 13 180 18 S226 12 255 18 S305 14 333 18 S369 12 377 32 C387 58 376 78 381 103 S374 145 381 171 S374 212 381 238 S373 280 379 304 C385 332 362 337 339 331 S291 339 264 332 S216 339 187 332 S137 340 109 332 S62 337 36 331 C12 326 17 302 20 280 S14 236 20 210 S14 167 20 141 S15 97 20 73 S12 34 24 18 Z' fill='none' stroke='%2398FF98' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  backdrop-filter: blur(12px);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  text-align: center;
 }
+
 
 .navigation-buttons {
   display: flex;
