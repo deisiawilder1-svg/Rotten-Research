@@ -6,20 +6,46 @@
     <title>RottenResearch</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
+
+
   <body>
+
     <header class="site-header">
       <h1 class="rotten-heading">RottenResearch</h1>
     </header>
+
     <div class="set-name-container">
-      <input type="text" placeholder="Name your question set" />
+      <!-- use textarea for multi-line input instead of input -->
+      <textarea placeholder="Name your set"></textarea>
     </div>
+
+
     <div class="box-container">
       <div class="box1">
-        <input type="text" placeholder="Add question here" />
+        <textarea placeholder="Write your question here"></textarea>
       </div>
       <div class="box2">
-        <input type="text" placeholder="Add answer here" />
+        <textarea placeholder="Write your answer here"></textarea>
       </div>
+    </div>
+
+
+    <div class="notes-hints-container">
+      <div class="notes-box">
+        <h2>Notes</h2>
+        <textarea placeholder="Add notes here..."></textarea>
+      </div>
+
+      <div class="hints-box">
+        <h2>Hints</h2>
+        <textarea placeholder="Add hints here..."></textarea>
+      </div>
+    </div>
+
+
+    <div class="navigation-buttons">
+      <button class="back-button">Back</button>
+      <button class="next-button">Next Card</button>
     </div>
   </body>
 </html>
