@@ -1,6 +1,29 @@
 body {
-  background-color: lightblue;
+  background-color: #dcecf5;
+  background-image:
+    linear-gradient(rgba(235, 246, 252, 0.28), rgba(235, 246, 252, 0.28)),
+    url("https://plus.unsplash.com/premium_vector-1747196693704-df22fbe4a55c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
   margin: 0;
+  animation: backgroundDrift 8s ease-in-out infinite;
+}
+
+@keyframes backgroundDrift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .rotten-heading {
@@ -50,7 +73,7 @@ body {
 .box1 textarea {
   width: 85%;
   text-align: center;
-  background: transparent;
+  background: white;
   border: none;
   outline: none;
   font-size: 16px;
@@ -59,7 +82,7 @@ body {
 .box2 textarea {
   width: 85%;
   text-align: center;
-  background: transparent;
+  background: white;
   border: none;
   outline: none;
   font-size: 16px;
@@ -144,4 +167,10 @@ body {
   box-sizing: border-box;
   font-size: 16px;
   padding: 10px;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
 }
