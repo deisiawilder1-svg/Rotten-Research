@@ -14,33 +14,40 @@
 
     <div class="set-name-container">
       <!-- use textarea for multi-line input instead of input -->
-      <textarea placeholder="Name your set"></textarea>
+      <textarea id="setNameInput" placeholder="Name your set"></textarea>
     </div>
 
     <div class="box-container">
       <div class="box1">
-        <textarea placeholder="Write your question here"></textarea>
+        <textarea
+          id="questionInput"
+          placeholder="Write your question here"
+        ></textarea>
       </div>
       <div class="box2">
-        <textarea placeholder="Write your answer here"></textarea>
+        <textarea
+          id="answerInput"
+          placeholder="Write your answer here"
+        ></textarea>
       </div>
     </div>
 
     <div class="notes-hints-container">
       <div class="notes-box">
         <h2>Notes</h2>
-        <textarea placeholder="Add notes here..."></textarea>
+        <textarea id="notesInput" placeholder="Add notes here..."></textarea>
       </div>
 
       <div class="hints-box">
         <h2>Hints</h2>
-        <textarea placeholder="Add hints here..."></textarea>
+        <textarea id="hintsInput" placeholder="Add hints here..."></textarea>
       </div>
     </div>
 
     <div class="navigation-buttons">
-      <button class="back-button">Back</button>
-      <button class="next-button">Next Card</button>
+      <button id="backButton" class="back-button">Back</button>
+      <button id="nextButton" class="next-button">Next Card</button>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>
