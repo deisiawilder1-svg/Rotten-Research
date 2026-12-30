@@ -62,8 +62,8 @@ body {
 .set-name-container {
   width: 200px;
   height: 100px;
-  background-color: #FFA756;
-  border: 2px solid #FDAA48;
+  background-color: #ffa756;
+  border: 2px solid #fdaa48;
   border-radius: 20%;
   display: flex;
   justify-content: center;
@@ -133,12 +133,13 @@ body {
   text-align: center;
 }
 
-
 .navigation-buttons {
   display: flex;
   justify-content: center;
-  gap: 50px;
-  margin-top: 40px;
+  gap: 30px;
+  margin-top: 70px;
+  /* creates space below the navigation buttons */
+  margin-bottom: 40px;
 }
 
 .back-button,

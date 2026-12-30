@@ -58,6 +58,12 @@ function nextCard() {
   // loadCurrentCard() displays the current card's content in the input fields
   loadCurrentCard();
   updateCardCount();
+
+//   window.scrollTo(0, 0); scrolls the window to the top of the page
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
 }
 
 function previousCard() {
