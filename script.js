@@ -7,6 +7,7 @@ const notesInput = document.getElementById("notesInput");
 const hintsInput = document.getElementById("hintsInput");
 
 const nextButton = document.getElementById("nextButton");
+const backButton = document.getElementById("backButton");
 
 // cards array to store the cards
 // currentCardIndex to keep track of the current card
@@ -47,6 +48,18 @@ function nextCard() {
   loadCurrentCard();
 }
 
+function previousCard() {
+  saveCurrentCard();
+
+  // if (currentCardIndex > 0) checks whether there's a previous card
+  if (currentCardIndex > 0) {
+    // currentCardIndex-- moves backward one card
+    currentCardIndex--;
+    // loadCurrentCard() displays the previous card's information
+    loadCurrentCard();
+  }
+}
+
 let cards = [
   {
     question: "",
@@ -57,3 +70,6 @@ let cards = [
 ];
 
 let currentCardIndex = 0;
+
+nextButton.addEventListener("click", nextCard);
+backButton.addEventListener("click", previousCard);
