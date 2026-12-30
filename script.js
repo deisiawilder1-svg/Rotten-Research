@@ -6,8 +6,12 @@ const answerInput = document.getElementById("answerInput");
 const notesInput = document.getElementById("notesInput");
 const hintsInput = document.getElementById("hintsInput");
 
+// nextButton and backButton to navigate through the cards
 const nextButton = document.getElementById("nextButton");
 const backButton = document.getElementById("backButton");
+
+// card count to display the current card index and total number of cards
+const cardCount = document.getElementById("cardCount");
 
 // cards array to store the cards
 // currentCardIndex to keep track of the current card
@@ -24,6 +28,13 @@ function loadCurrentCard() {
   answerInput.value = cards[currentCardIndex].answer;
   notesInput.value = cards[currentCardIndex].notes;
   hintsInput.value = cards[currentCardIndex].hints;
+}
+
+function updateCardCount() {
+  // currentCardIndex + 1 tells us which card we're currently viewing
+  // cards.length tells us how many cards exist
+  // The backticks allow us to insert JavaScript variables directly into a string. This is called a template literal
+  cardCount.textContent = `${currentCardIndex + 1}/${cards.length}`;
 }
 
 function nextCard() {
@@ -46,6 +57,7 @@ function nextCard() {
 
   // loadCurrentCard() displays the current card's content in the input fields
   loadCurrentCard();
+  updateCardCount();
 }
 
 function previousCard() {
@@ -57,6 +69,7 @@ function previousCard() {
     currentCardIndex--;
     // loadCurrentCard() displays the previous card's information
     loadCurrentCard();
+    updateCardCount();
   }
 }
 
