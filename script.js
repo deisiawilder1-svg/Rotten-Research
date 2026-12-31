@@ -14,6 +14,7 @@ const backButton = document.getElementById("backButton");
 const cardCount = document.getElementById("cardCount");
 
 const setNameInput = document.getElementById("setNameInput");
+const deleteCardButton = document.getElementById("deleteCardButton");
 
 // cards array to store the cards
 // currentCardIndex to keep track of the current card
@@ -81,6 +82,31 @@ function previousCard() {
   }
 }
 
+function deleteCard() {
+  // Don't delete the only remaining card
+  if (cards.length === 1) {
+    cards[0] = {
+      question: "",
+      answer: "",
+      notes: "",
+      hints: "",
+    };
+  } else {
+    // splice() removes the current card from the cards array
+    // currentCardIndex is the index of the card to remove
+    // 1 is the number of cards to remove (in this case, just one)
+    cards.splice(currentCardIndex, 1);
+
+    if (currentCardIndex >= cards.length) {
+      currentCardIndex = cards.length - 1;
+    }
+  }
+
+  loadCurrentCard();
+  updateCardCount();
+  saveProgress();
+}
+
 let cards = [
   {
     question: "",
@@ -138,3 +164,4 @@ notesInput.addEventListener("input", saveProgress);
 hintsInput.addEventListener("input", saveProgress);
 
 setNameInput.addEventListener("input", saveProgress);
+deleteCardButton.addEventListener("click", deleteCard);
