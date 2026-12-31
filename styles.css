@@ -1,31 +1,56 @@
 /* for the background of the webpage */
 body {
-  background-color: #dcecf5;
-  background-image:
-    linear-gradient(rgba(235, 246, 252, 0.28), rgba(235, 246, 252, 0.28)),
-    url("https://plus.unsplash.com/premium_vector-1747196693704-df22fbe4a55c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  background-color: #c8f1f3;
   min-height: 100vh;
   margin: 0;
+  isolation: isolate;
+}
 
-  /* goes with the background animation & @keyframes */
-  animation: backgroundDrift 8s ease-in-out infinite;
+.page-background {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 100vh;
+  height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  background-image:
+    linear-gradient(rgba(235, 246, 252, 0.12), rgba(235, 246, 252, 0.12)),
+    url(https://images.unsplash.com/photo-1579267217516-b73084bd79a6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D);
+  background-position: 50% 44%;
+  background-size: 120% 120%;
+  background-repeat: no-repeat;
+  animation: backgroundDrift 60s ease-in-out infinite;
 }
 
 @keyframes backgroundDrift {
-  0% {
-    background-position: 0% 50%;
+  0%,
+  100% {
+    background-position: 50% 44%;
+  }
+
+  25% {
+    background-position: 56% 50%;
   }
 
   50% {
-    background-position: 100% 50%;
+    background-position: 50% 56%;
   }
 
-  100% {
-    background-position: 0% 50%;
+  75% {
+    background-position: 44% 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-background {
+    position: absolute;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-background {
+    animation: none;
   }
 }
 
@@ -246,10 +271,4 @@ body {
 
 #deleteCardButton:active {
   transform: translateY(0);
-}
-
-@media (max-width: 768px) {
-  body {
-    background-attachment: scroll;
-  }
 }
