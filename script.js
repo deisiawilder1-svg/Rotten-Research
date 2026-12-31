@@ -59,7 +59,7 @@ function nextCard() {
   loadCurrentCard();
   updateCardCount();
 
-//   window.scrollTo(0, 0); scrolls the window to the top of the page
+  //   window.scrollTo(0, 0); scrolls the window to the top of the page
   window.scrollTo({
     top: 0,
     behavior: "smooth",
@@ -89,6 +89,21 @@ let cards = [
 ];
 
 let currentCardIndex = 0;
+
+function saveProgress() {
+  saveCurrentCard();
+
+  // This tells the browser to save information under the name "rottenResearchData"
+  localStorage.setItem(
+    "rottenResearchData",
+    // This converts our JavaScript object into text because localStorage cannot directly store JavaScript objects
+    JSON.stringify({
+      // saving the cards (question, answer, notes, hints) and the current card index (number of cards) into localStorage
+      cards: cards,
+      currentCardIndex: currentCardIndex,
+    }),
+  );
+}
 
 nextButton.addEventListener("click", nextCard);
 backButton.addEventListener("click", previousCard);
