@@ -135,6 +135,7 @@ body {
 
 .navigation-buttons {
   display: flex;
+  position: relative;
   justify-content: center;
   gap: 30px;
   margin-top: 70px;
@@ -150,6 +151,20 @@ body {
   cursor: pointer;
   border: none;
   border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s ease;
+}
+
+.back-button:hover,
+.next-button:hover {
+  background-color: #72d572;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.back-button:active,
+.next-button:active {
+  transform: translateY(0);
 }
 
 .notes-hints-container {
@@ -185,6 +200,36 @@ body {
   box-sizing: border-box;
   font-size: 16px;
   padding: 10px;
+}
+
+#deleteCardButton {
+  position: absolute;
+  left: 24px;
+  background-color: #e74c4c;
+  color: white;
+
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+  transition: all 0.25s ease;
+}
+
+#deleteCardButton:hover {
+  background-color: #c0392b;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+#deleteCardButton:active {
+  transform: translateY(0);
 }
 
 @media (max-width: 768px) {
