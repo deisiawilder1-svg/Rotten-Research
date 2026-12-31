@@ -13,6 +13,8 @@ const backButton = document.getElementById("backButton");
 // card count to display the current card index and total number of cards
 const cardCount = document.getElementById("cardCount");
 
+const setNameInput = document.getElementById("setNameInput");
+
 // cards array to store the cards
 // currentCardIndex to keep track of the current card
 function saveCurrentCard() {
@@ -101,9 +103,38 @@ function saveProgress() {
       // saving the cards (question, answer, notes, hints) and the current card index (number of cards) into localStorage
       cards: cards,
       currentCardIndex: currentCardIndex,
+      setName: setNameInput.value,
     }),
   );
 }
 
+function loadProgress() {
+  // This retrieves the saved data from localStorage under the name "rottenResearchData"
+  const savedData = localStorage.getItem("rottenResearchData");
+
+  // if (savedData) checks whether anything was actually saved
+  if (savedData) {
+    // JSON.parse converts the text back into a JavaScript
+    const parsedData = JSON.parse(savedData);
+    setNameInput.value = parsedData.setName || "";
+
+    cards = parsedData.cards;
+    currentCardIndex = parsedData.currentCardIndex;
+  }
+
+  loadCurrentCard();
+  updateCardCount();
+}
+
+loadProgress();
+
 nextButton.addEventListener("click", nextCard);
 backButton.addEventListener("click", previousCard);
+
+// using the "input" event to save progress whenever the user types in any of the input fields
+questionInput.addEventListener("input", saveProgress);
+answerInput.addEventListener("input", saveProgress);
+notesInput.addEventListener("input", saveProgress);
+hintsInput.addEventListener("input", saveProgress);
+
+setNameInput.addEventListener("input", saveProgress);
